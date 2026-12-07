@@ -50,7 +50,7 @@ export const experienceRecords: ExperienceRecord[] = [
     details: [
       "Wrote ESP32 firmware in Arduino C++ (PlatformIO) that combines two BNO085 IMUs over UART into a relative elbow angle and runs a 6-state cable controller with calibration and fault states at 100 Hz.",
       "Designed a 2-layer KiCad PCB (fabricated by OSH Park) for the ESP32, both IMUs, and two A4988 stepper drivers, then brought it up on the worn prototype.",
-      "Ran 18 IMU/EMG trials at 0 and 15 lb loads and traced the limited assist to cable pretension.",
+      "Ran worn IMU and EMG trials: sensing and the assist trigger worked, but the steppers couldn't supply enough cable tension (they stalled holding a 5 lb dumbbell).",
       "Presented at the Oct 2026 symposium; the project was featured by the College of Engineering.",
       "Next up: an ML pipeline that classifies motion state from the logged IMU/EMG data.",
     ],
@@ -65,7 +65,7 @@ export const experienceRecords: ExperienceRecord[] = [
     ],
     link: {
       label: "Open GitHub repo",
-      href: "https://github.com/ShortVincentMan/tensegrity-exoskeleton-public",
+      href: "https://github.com/ShortVincentMan/tensegrity-exoskeleton",
     },
   },
   {

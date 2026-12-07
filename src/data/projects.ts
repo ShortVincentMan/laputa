@@ -106,6 +106,122 @@ export const categoryOrder: ProjectCategory[] = [
 
 export const projects: ProjectRecord[] = [
   {
+    id: "tensegrity-exoskeleton",
+    category: "research",
+    title: "Upper-Limb Tensegrity Exoskeleton",
+    subtitle: "Firmware, PCB, and testing for a wearable elbow assist",
+    period: "MAY 2026 — PRESENT",
+    status: "ACTIVE",
+
+    summary:
+      "A cable-driven tensegrity arm for the elbow. I wrote the ESP32 firmware that turns two BNO085 IMUs into an elbow angle and runs a 6-state cable controller at 100 Hz, and designed the 2-layer PCB that runs it.",
+
+    objective:
+      "See if a tensegrity structure can give real elbow assistance while staying light and compliant. The sensing and control loop works; the stepper motors turned out to be too weak to give meaningful lifting help.",
+
+    technologies: [
+      "ESP32",
+      "Arduino C++",
+      "PlatformIO",
+      "KiCad",
+      "BNO085 IMU",
+      "UART",
+      "A4988",
+      "EMG",
+    ],
+
+    assetLabel: "EXOSKELETON RESEARCH VISUAL",
+    image: "/assets/projects/exoskeleton-symposium.jpg",
+    imageAlt:
+      "Vincent wearing the exoskeleton while presenting his poster at the SURP+ Research Poster Symposium",
+    detailLabel: "RESEARCH // TENSEGRITY EXOSKELETON",
+
+    sections: [
+      {
+        id: "architecture",
+        title: "System Architecture",
+        description:
+          "Two BNO085 IMUs stream orientation to an ESP32 over UART. The ESP32 computes the elbow angle, picks a cable behavior, and drives two shoulder-mounted stepper spools through A4988 drivers.",
+        image: "/assets/projects/exoskeleton/control-architecture.jpg",
+        imageAlt:
+          "Control architecture diagram: two IMUs feed an ESP32 controller, which drives A4988 stepper drivers and cable spools that move the arm",
+      },
+      {
+        id: "firmware",
+        title: "Firmware",
+        description:
+          "A 100 Hz state machine: disabled, calibrating, follow, assist, release, and fault. Follow keeps the cables just slack. If the arm stalls mid-curl, assist winds the cable until motion resumes, the arm lowers, or a time limit hits. IMU packets are checksum-validated, and it shuts down on sensor loss, travel limits, or the stop switch.",
+      },
+      {
+        id: "pcb",
+        title: "Custom PCB",
+        description:
+          "After the perfboard's ESP32 USB connector snapped off, I designed a 2-layer KiCad board (Rev A, OSH Park) with socketed ESP32 and A4988s so parts can be swapped, JST-XH connectors, a Mini360 buck converter, and an XT30 LiPo input. ERC and DRC clean.",
+        image: "/assets/projects/exoskeleton/pcb-layout.jpg",
+        imageAlt: "KiCad layout of the exoskeleton control PCB",
+      },
+      {
+        id: "debugging",
+        title: "Debugging: I2C to UART",
+        description:
+          "The clone IMU boards wouldn't stay on I2C. After a day of swapping boards and probing connections, I moved each IMU to its own ESP32 UART and wrote the packet decoder. Both have streamed reliably since.",
+        image: "/assets/projects/exoskeleton/electronics-enclosure.jpg",
+        imageAlt:
+          "ESP32, stepper drivers, and batteries inside the printed electronics enclosure",
+      },
+      {
+        id: "results",
+        title: "Results and Limits",
+        description:
+          "The elbow angle is accurate to about 45° and reads 17 to 20° low near 90 to 120°. In worn trials the controller switched into assist as designed, but the motors stalled on a 5 lb dumbbell. It proves the sensing and control loop; stronger actuation is next, and an ML intent pipeline is in progress.",
+        image: "/assets/projects/exoskeleton/imu-trial.jpg",
+        imageAlt:
+          "Plot of elbow angle and controller state from a logged IMU controller trial",
+      },
+    ],
+
+    gallery: [
+      {
+        src: "/assets/projects/exoskeleton/worn-prototype.jpg",
+        alt: "Upper-limb tensegrity exoskeleton worn on the arm",
+        caption: "Worn prototype",
+      },
+      {
+        src: "/assets/projects/exoskeleton/tensegrity-frame.jpg",
+        alt: "Tensegrity arm frame of rods, strings, and springs",
+        caption: "Tensegrity frame",
+      },
+      {
+        src: "/assets/projects/exoskeleton/poster.jpg",
+        alt: "SURP research poster for the tensegrity exoskeleton",
+        caption: "Research poster",
+      },
+    ],
+    links: [
+      {
+        label: "GitHub repo",
+        href: "https://github.com/ShortVincentMan/tensegrity-exoskeleton",
+      },
+      {
+        label: "Controller firmware",
+        href: "https://github.com/ShortVincentMan/tensegrity-exoskeleton/blob/main/firmware/controller/src/controller.cpp",
+      },
+      {
+        label: "Build log",
+        href: "https://github.com/ShortVincentMan/tensegrity-exoskeleton/blob/main/docs/build-log.md",
+      },
+    ],
+    cyberware: {
+      slot: "arms",
+      label: "TENSEGRITY EXOSKELETON",
+      systemType: "UPPER-LIMB ASSIST SYSTEM",
+      description:
+        "Cable-driven elbow exoskeleton with dual-IMU angle sensing, an ESP32 controller, and a custom PCB.",
+    },
+    featured: true,
+  },
+
+  {
     id: "mantis-blades",
     category: "hardware",
     title: "Mantis Blades",
@@ -220,92 +336,6 @@ export const projects: ProjectRecord[] = [
       },
     ],
 
-    featured: true,
-  },
-
-  {
-    id: "tensegrity-exoskeleton",
-    category: "research",
-    title: "Upper-Limb Tensegrity Exoskeleton",
-    subtitle: "Firmware, PCB, and testing for a wearable elbow assist",
-    period: "MAY 2026 — PRESENT",
-    status: "ACTIVE",
-
-    summary:
-      "A cable-driven tensegrity arm for the elbow. I wrote the ESP32 firmware that turns two BNO085 IMUs into an elbow angle and drives the cable motors, and designed the 2-layer PCB that runs it.",
-
-    objective:
-      "Build a low-cost, flexible exoskeleton that tracks the arm and helps lift, then use 18 logged IMU/EMG trials to find out why the assist was limited.",
-
-    technologies: [
-      "ESP32",
-      "Arduino C++",
-      "PlatformIO",
-      "KiCad",
-      "BNO085 IMU",
-      "EMG",
-    ],
-
-    assetLabel: "EXOSKELETON RESEARCH VISUAL",
-    image: "/assets/projects/exoskeleton-symposium.jpg",
-    imageAlt:
-      "Vincent wearing the exoskeleton while presenting his poster at the SURP+ Research Poster Symposium",
-    detailLabel: "RESEARCH // TENSEGRITY EXOSKELETON",
-
-    sections: [
-      {
-        id: "prototype",
-        title: "Prototype",
-        description:
-          "The arm is a tensegrity structure: rigid struts held in shape by cables. That keeps it light and flexible, and pulling the cables bends the elbow.",
-        image: "/assets/personal/exoskeleton.jpeg",
-        imageAlt:
-          "Upper-limb tensegrity exoskeleton prototype being worn during early testing",
-      },
-      {
-        id: "fit-testing",
-        title: "Fit Testing",
-        description:
-          "I ran fit tests to check alignment, comfort, and range of motion, and whether the arm followed my elbow instead of fighting it.",
-        image: "/assets/personal/exoskeleton2.jpeg",
-        imageAlt:
-          "Wearable fit test of the upper-limb tensegrity exoskeleton",
-      },
-      {
-        id: "arm-assembly",
-        title: "Arm Assembly",
-        description:
-          "Two stepper motors wind the cables on spools. Cable pretension turned out to matter most: the 18 logged trials showed it limited how much the arm could assist.",
-        image: "/assets/personal/exoskeletonarms.jpeg",
-        imageAlt:
-          "Close view of the tensegrity exoskeleton arm assemblies",
-      },
-    ],
-
-    gallery: [
-      {
-        src: "/assets/personal/exoskeleton.jpeg",
-        alt: "Upper-limb tensegrity exoskeleton prototype being tested",
-        caption: "Early wearable prototype test",
-      },
-      {
-        src: "/assets/personal/exoskeleton2.jpeg",
-        alt: "Vincent wearing the upper-limb tensegrity exoskeleton",
-        caption: "Fit and range-of-motion test",
-      },
-      {
-        src: "/assets/personal/exoskeletonarms.jpeg",
-        alt: "Close view of the exoskeleton arm structures",
-        caption: "Arm assembly detail",
-      },
-    ],
-    cyberware: {
-      slot: "arms",
-      label: "TENSEGRITY EXOSKELETON",
-      systemType: "UPPER-LIMB ASSIST SYSTEM",
-      description:
-        "Cable-driven elbow exoskeleton with dual-IMU angle sensing, an ESP32 controller, and a custom PCB.",
-    },
     featured: true,
   },
 

@@ -37,8 +37,19 @@ const WINDOW_TYPES: WindowType[] = [
   "gallery",
 ];
 
+function getHashProjectId(): ProjectId | null {
+  const [windowPart, projectPart] = window.location.hash
+    .slice(1)
+    .split("/");
+
+  if (windowPart !== "projects" || !projectPart) return null;
+
+  // ProjectsWindow validates the id and falls back to the default list.
+  return projectPart as ProjectId;
+}
+
 function getHashWindow(): WindowType | null {
-  const hash = window.location.hash.slice(1);
+  const hash = window.location.hash.slice(1).split("/")[0];
 
   return WINDOW_TYPES.includes(hash as WindowType)
     ? (hash as WindowType)
@@ -295,7 +306,7 @@ export default function HomePage() {
       const hashWindow = getHashWindow();
 
       setActiveWindow(hashWindow);
-      setProjectTargetId(null);
+      setProjectTargetId(getHashProjectId());
       setJournalTargetId(null);
       setGalleryTargetId(null);
     }
